@@ -63,15 +63,34 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      security-events: write
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Gitleaks
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
+      # Runs the gitleaks binary: gitleaks-action needs a paid license key for
+      # organization repos. Known false positives go in .gitleaksignore.
+      - name: Install gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+      # HEAD only, so a leak on someone else's branch doesn't fail this PR.
+      # gitleaks exits 0 when git gives it no commits, so check that it scanned some.
+      - name: Scan the full history
+        run: |
+          log="$RUNNER_TEMP/gitleaks.log"
+          status=0
+          "$RUNNER_TEMP/gitleaks" git --log-opts=HEAD --redact --verbose --no-banner --no-color . > "$log" 2>&1 || status=$?
+          cat "$log"
+          if ! grep -qE '[1-9][0-9]* commits scanned' "$log"; then
+            echo "::error::gitleaks scanned no commits, so nothing was checked"
+            exit 1
+          fi
+          exit "$status"
 
   # ── Which optional jobs does this PR need? ────────────────────────────────
 
