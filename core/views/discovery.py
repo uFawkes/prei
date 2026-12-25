@@ -35,6 +35,7 @@ from investor_app.finance.utils import (
 )
 
 from .constants import US_STATES
+from .permissions import is_owner_or_shared
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -127,13 +128,23 @@ def search_listings(request):
     )
 
 
+def _get_accessible_property(request: HttpRequest, property_id: int) -> Property | None:
+    """Return the property if the user owns it or it is shared with them.
+
+    Missing and forbidden both return None, so callers answer them the same way.
+    """
+    prop = Property.objects.filter(id=property_id).first()
+    if prop is None or not is_owner_or_shared(request.user, prop, min_role="client"):
+        return None
+    return prop
+
+
 @login_required
 def analyze_property(request, property_id: int):
     from decimal import Decimal
 
-    try:
-        prop = Property.objects.get(id=property_id)
-    except Property.DoesNotExist:
+    prop = _get_accessible_property(request, property_id)
+    if prop is None:
         return render(
             request,
             "analyze_property.html",
@@ -221,9 +232,8 @@ def report_listing(request, listing_id: int):
 
 @login_required
 def report_property(request, property_id: int):
-    try:
-        prop = Property.objects.get(id=property_id)
-    except Property.DoesNotExist:
+    prop = _get_accessible_property(request, property_id)
+    if prop is None:
         return render(
             request,
             "property_report.html",
