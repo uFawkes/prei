@@ -18,7 +18,7 @@ from core.integrations.market.census import (
 from core.integrations.market.bls import fetch_unemployment_rate
 
 
-class PinnedAcsVintageMixin:
+class PinnedAcsVintageTestCase(TestCase):
     """Keep the Census vintage lookup out of tests that count requests."""
 
     def setUp(self):
@@ -33,7 +33,7 @@ class PinnedAcsVintageMixin:
         self.addCleanup(vintages.stop)
 
 
-class CensusFetchZipDemographicsTest(PinnedAcsVintageMixin, TestCase):
+class CensusFetchZipDemographicsTest(PinnedAcsVintageTestCase):
     """Test Census API adapter."""
 
     def _mock_response(self, json_data, status_code=200):
@@ -381,7 +381,7 @@ class RefreshMarketDataCommandTest(TestCase):
 # ===========================================================================
 
 
-class DiscoverPlacesInStateTest(PinnedAcsVintageMixin, TestCase):
+class DiscoverPlacesInStateTest(PinnedAcsVintageTestCase):
     """Test Census place discovery via wildcard geography query."""
 
     def _mock_census_response(self, rows: list[list[str]]) -> MagicMock:
