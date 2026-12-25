@@ -18,7 +18,22 @@ from core.integrations.market.census import (
 from core.integrations.market.bls import fetch_unemployment_rate
 
 
-class CensusFetchZipDemographicsTest(TestCase):
+class PinnedAcsVintageMixin:
+    """Keep the Census vintage lookup out of tests that count requests."""
+
+    def setUp(self):
+        super().setUp()
+        # The ACS vintage is looked up once per process, then cached. Pin it so
+        # no test here makes that extra request, whichever test runs first.
+        vintages = patch(
+            "core.integrations.market.census._acs_vintage_cache",
+            {"current": "2024", "prior": "2019"},
+        )
+        vintages.start()
+        self.addCleanup(vintages.stop)
+
+
+class CensusFetchZipDemographicsTest(PinnedAcsVintageMixin, TestCase):
     """Test Census API adapter."""
 
     def _mock_response(self, json_data, status_code=200):
@@ -366,7 +381,7 @@ class RefreshMarketDataCommandTest(TestCase):
 # ===========================================================================
 
 
-class DiscoverPlacesInStateTest(TestCase):
+class DiscoverPlacesInStateTest(PinnedAcsVintageMixin, TestCase):
     """Test Census place discovery via wildcard geography query."""
 
     def _mock_census_response(self, rows: list[list[str]]) -> MagicMock:
