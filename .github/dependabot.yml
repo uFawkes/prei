@@ -5,6 +5,12 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      # api, sdk and exporter pin each other exactly, so bumping one alone cannot install.
+      # Covers weekly version updates only: security updates still need the others bumped by hand.
+      opentelemetry:
+        patterns:
+          - "opentelemetry-*"
   - package-ecosystem: docker
     directory: "/"
     schedule:
