@@ -1,7 +1,7 @@
 # Production runtime pins (subset of requirements.txt). Render builds from this file;
 # CI and the Docker image keep using requirements.txt, which adds test/lint tooling.
 # When bumping a pin in requirements.txt, bump it here too.
-Django==6.0.8
+Django==6.0.11
 djangorestframework==3.18.2
 psycopg2-binary==2.9.13
 numpy==2.5.4
