@@ -13,7 +13,7 @@ from .models import (
     UserInvestmentTargets,
 )
 
-MIN_REALISTIC_YEAR_BUILT = 1800
+MIN_REALISTIC_YEAR_BUILT = 1799
 
 
 class StyledNumberInput(forms.NumberInput):
