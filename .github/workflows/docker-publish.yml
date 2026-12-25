@@ -17,7 +17,8 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  # Lowercase by hand: image names cannot contain the capital F in github.repository.
+  IMAGE_NAME: ufawkes/prei
 
 jobs:
   build-image:
