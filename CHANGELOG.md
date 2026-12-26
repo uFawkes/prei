@@ -1,5 +1,48 @@
 # Changelog
 
+## [0.4.12](https://github.com/uFawkes/prei/compare/v0.4.11...v0.4.12) (2026-12-26)
+
+
+### Fixed
+
+* **ci:** restore the nightly lighthouse audit ([#623](https://github.com/uFawkes/prei/issues/623)) ([36280e4](https://github.com/uFawkes/prei/commit/36280e4c9238fa3dadcc6af57241f4a7ed882c9d))
+* **ci:** use a lowercase image name for ghcr ([#657](https://github.com/uFawkes/prei/issues/657)) ([bf30acc](https://github.com/uFawkes/prei/commit/bf30acce835d5ccc9a7e7d15316fd305b3850773))
+* **deploy:** use the new container image address ([#659](https://github.com/uFawkes/prei/issues/659)) ([78292ab](https://github.com/uFawkes/prei/commit/78292ab9dad6ce7141e2bdd44d8b1a88c67eb655))
+* **security:** check property access on analysis and report pages ([#653](https://github.com/uFawkes/prei/issues/653)) ([0516ad2](https://github.com/uFawkes/prei/commit/0516ad251d57d0438ad59811db34a482bb8ac871))
+
+
+### Docs
+
+* add directory READMEs and lease design draft ([#632](https://github.com/uFawkes/prei/issues/632)) ([4d78510](https://github.com/uFawkes/prei/commit/4d7851047f5a8a7cb7e734d8cd3f3868c3a0d19a))
+* **agents:** add egm workflow and elephant skills ([#634](https://github.com/uFawkes/prei/issues/634)) ([b17e154](https://github.com/uFawkes/prei/commit/b17e154b4404bbfc8ea80b8fd7cd2864768df540))
+* **designs:** add lease and keep it leased design with review reports ([#631](https://github.com/uFawkes/prei/issues/631)) ([d516fcf](https://github.com/uFawkes/prei/commit/d516fcf796e0b91b2bb7d3ff7e272fc004d87579))
+* **designs:** resolve goldfish review of the lease design ([#635](https://github.com/uFawkes/prei/issues/635)) ([da7d651](https://github.com/uFawkes/prei/commit/da7d651cb85a38ab4ecadbe0a5e4d429d4d25336))
+* **intent:** narrow the leasing scope ([#636](https://github.com/uFawkes/prei/issues/636)) ([ce537f1](https://github.com/uFawkes/prei/commit/ce537f15b22cf890be1001fa6ebc83a2f19c0dce))
+* tidy egm artifacts and features readme ([#633](https://github.com/uFawkes/prei/issues/633)) ([cc5fec8](https://github.com/uFawkes/prei/commit/cc5fec8c1d28b27775afc4d23da8155578d94cfe))
+
+
+### Changed
+
+* **views:** share the property access lookup ([#660](https://github.com/uFawkes/prei/issues/660)) ([30ffdc6](https://github.com/uFawkes/prei/commit/30ffdc6119ceeed51a49db6de796a7e36e558eab))
+
+
+### Chores
+
+* **deps:** bump coverage from 7.17.0 to 7.18.0 ([#644](https://github.com/uFawkes/prei/issues/644)) ([a930421](https://github.com/uFawkes/prei/commit/a9304217683508c80cf42d440d0a9d2a22e47c7f))
+* **deps:** bump docker/login-action from 4.7.0 to 4.8.0 ([#639](https://github.com/uFawkes/prei/issues/639)) ([6d7ebd9](https://github.com/uFawkes/prei/commit/6d7ebd92ceb32278ec5c838abf7d9f57450805cb))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.4 ([#650](https://github.com/uFawkes/prei/issues/650)) ([add40f8](https://github.com/uFawkes/prei/commit/add40f81991cf38bf8c0ceafd8ce8b00872e021b))
+* **deps:** bump mkdocs-git-revision-date-localized-plugin ([#625](https://github.com/uFawkes/prei/issues/625)) ([e806f8c](https://github.com/uFawkes/prei/commit/e806f8c2e09970adfb3c549638ac1f8a28e607ec))
+* **deps:** bump mkdocs-git-revision-date-localized-plugin ([#646](https://github.com/uFawkes/prei/issues/646)) ([42250a8](https://github.com/uFawkes/prei/commit/42250a8498c9c5c5152324bc71a94fb7f4496b03))
+* **deps:** bump numpy from 2.5.1 to 2.5.4 ([#626](https://github.com/uFawkes/prei/issues/626)) ([37a7577](https://github.com/uFawkes/prei/commit/37a7577e8486ac1582171451de4c03af8fac1924))
+* **deps:** bump opentelemetry-api from 1.44.0 to 1.46.1 ([#643](https://github.com/uFawkes/prei/issues/643)) ([cb73449](https://github.com/uFawkes/prei/commit/cb73449ae24db44252625462f612a9d1609931df))
+* **deps:** bump pymdown-extensions from 11.0.2 to 12.3 ([#628](https://github.com/uFawkes/prei/issues/628)) ([b761a4b](https://github.com/uFawkes/prei/commit/b761a4b50d40a347882bce0d4e16537a325a3e80))
+* **deps:** bump pytest-asyncio from 1.4.0 to 1.5.0 ([#645](https://github.com/uFawkes/prei/issues/645)) ([eb98a4f](https://github.com/uFawkes/prei/commit/eb98a4fa4f01642423b49bf9f2dde7cfb12e3cb9))
+* **deps:** bump reportlab from 5.0.1 to 5.2.0 ([#656](https://github.com/uFawkes/prei/issues/656)) ([2aa61c7](https://github.com/uFawkes/prei/commit/2aa61c7b12651dd4a80d62d0fa42721c41bb8c80))
+* **deps:** bump the opentelemetry group across 1 directory with 3 updates ([#655](https://github.com/uFawkes/prei/issues/655)) ([c88cfe3](https://github.com/uFawkes/prei/commit/c88cfe3d461e51119fa6400fcce2982655d74718))
+* **deps:** bump the uv group across 1 directory with 3 updates ([#648](https://github.com/uFawkes/prei/issues/648)) ([0d69900](https://github.com/uFawkes/prei/commit/0d69900440672558839d4a34f4895a785d16b0b6))
+* **deps:** bump types-reportlab from 5.0.0.20260911 to 5.0.0.20261008 ([#629](https://github.com/uFawkes/prei/issues/629)) ([3685783](https://github.com/uFawkes/prei/commit/36857839e4e366756703defb57d5955a154c0ae6))
+* **deps:** group opentelemetry updates in dependabot ([#654](https://github.com/uFawkes/prei/issues/654)) ([1f3506b](https://github.com/uFawkes/prei/commit/1f3506bf0a6d408ad619045a390e794a4d1dab08))
+
 ## [0.4.11](https://github.com/paruff/prei/compare/v0.4.10...v0.4.11) (2026-11-03)
 
 
