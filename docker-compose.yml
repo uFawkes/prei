@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ghcr.io/paruff/prei:latest
+    image: ghcr.io/ufawkes/prei:latest
     env_file:
       - path: .env
         required: false

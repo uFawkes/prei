@@ -107,7 +107,7 @@ def test_compose_web_service_has_required_config() -> None:
     compose = _load_yaml("docker-compose.yml")
     web = compose.get("services", {}).get("preiweb", {})
 
-    assert web.get("image") == "ghcr.io/paruff/prei:latest"
+    assert web.get("image") == "ghcr.io/ufawkes/prei:latest"
     # .env is optional so `docker compose up` works on a clean checkout (FR-10)
     assert web.get("env_file") == [{"path": ".env", "required": False}]
     # Published on loopback only: the stack runs DEBUG with a seeded demo user

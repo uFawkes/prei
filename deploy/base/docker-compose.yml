@@ -4,7 +4,7 @@
 
 services:
   web:
-    image: ghcr.io/paruff/prei:latest
+    image: ghcr.io/ufawkes/prei:latest
     ports:
       - "8000:8000"
     environment:

@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 # host port for the e2e test container.
 HOST_PORT = 8001
 CONTAINER_PORT = 8000
-IMAGE_TAG = "ghcr.io/paruff/prei:latest"
+IMAGE_TAG = "ghcr.io/ufawkes/prei:latest"
 CONTAINER_NAME = "prei-e2e-test"
 
 HEALTH_URL = f"http://localhost:{HOST_PORT}/api/health/"
