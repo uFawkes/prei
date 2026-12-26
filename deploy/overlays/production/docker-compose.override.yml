@@ -3,7 +3,7 @@
 
 services:
   web:
-    image: ghcr.io/paruff/prei@sha256:PLACEHOLDER
+    image: ghcr.io/ufawkes/prei@sha256:PLACEHOLDER
     restart: always
     environment:
       - DJANGO_ENV=production
