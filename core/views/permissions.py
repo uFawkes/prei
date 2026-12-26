@@ -63,6 +63,27 @@ def is_owner_or_shared(
     return ROLE_RANK[role] >= ROLE_RANK[min_role]
 
 
+def get_accessible_property(
+    user: AuthenticatedUser, property_id: int, min_role: str = "client"
+) -> Property | None:
+    """Fetch a property only if the user meets the minimum access role.
+
+    Missing and forbidden both return None, so callers answer them the same way.
+
+    Args:
+        user: Authenticated request user with a persisted integer id.
+        property_id: Primary key of the property.
+        min_role: Minimum accepted role ("client", "team", or "owner").
+
+    Returns:
+        Property | None: The property, or None when missing or not accessible.
+    """
+    property_obj = Property.objects.filter(pk=property_id).first()
+    if property_obj is None or not is_owner_or_shared(user, property_obj, min_role):
+        return None
+    return property_obj
+
+
 def _is_client_only_user(user: AuthenticatedUser) -> bool:
     """Return True when user only has client-level shared access.
 
