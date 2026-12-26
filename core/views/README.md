@@ -14,7 +14,7 @@ Django view functions grouped by feature area. `__init__.py` re-exports every vi
 - `markets.py`: `investment_targets_edit`, `MarketRefreshView`, `markets_list`, `brrrr_calculator`, `sell_index`.
 - `exports.py`: `export_pdf`, `_generate_pdf`.
 - `system.py`: `home`, `health_check`, `system_status`, `refresh_all_sources`, `health_json`.
-- `permissions.py`: `ROLE_RANK` (`client`=1, `team`=2, `owner`=3), `AuthenticatedUser` protocol, `is_owner_or_shared`.
+- `permissions.py`: `ROLE_RANK` (`client`=1, `team`=2, `owner`=3), `AuthenticatedUser` protocol, `is_owner_or_shared` (check a property you already have), `get_accessible_property` (fetch by ID; `None` if missing or not allowed).
 - `constants.py`: `US_STATES`.
 
 ## Invariants
