@@ -46,4 +46,4 @@ python-json-logger==4.2.0  # JSON formatter for structlog
 opentelemetry-api==1.46.2  # OTEL traces for uFawkesObs
 opentelemetry-sdk==1.46.2
 opentelemetry-exporter-otlp==1.46.2
-cryptography==50.0.0  # Fix GHSA-537c-gmf6-5ccf
+cryptography==51.0.1  # Fix GHSA-537c-gmf6-5ccf
