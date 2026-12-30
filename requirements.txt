@@ -31,7 +31,7 @@ requests==2.34.2
 aiohttp==3.14.4
 beautifulsoup4==4.15.0
 defusedxml==0.7.1  # XXE-hardened XML parsing for county RSS feeds (S314)
-playwright==1.62.0
+playwright==1.66.1
 cffi==2.1.0
 pypdf==7.2.0
 reportlab==5.2.0
